@@ -1,0 +1,441 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Una carta para ti ❤️</title>
+
+<style>
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+}
+
+body{
+    background:linear-gradient(180deg,#ffd6e7,#fff5f8);
+    overflow:hidden;
+    font-family:Georgia,serif;
+    height:100vh;
+}
+
+/* Corazones */
+
+.corazon{
+    position:fixed;
+    color:#ff4d6d;
+    animation:caer linear forwards;
+    pointer-events:none;
+}
+
+@keyframes caer{
+0%{
+transform:translateY(-10vh);
+opacity:1;
+}
+100%{
+transform:translateY(110vh);
+opacity:0;
+}
+}
+
+/* Sobre */
+
+#sobre{
+position:absolute;
+left:50%;
+top:50%;
+transform:translate(-50%,-50%);
+width:320px;
+height:220px;
+cursor:pointer;
+transition:1s;
+}
+
+#sobre img{
+width:100%;
+height:100%;
+object-fit:contain;
+}
+
+#texto{
+position:absolute;
+bottom:40px;
+width:100%;
+text-align:center;
+font-size:20px;
+color:#b03060;
+font-weight:bold;
+animation:latido 1.5s infinite;
+}
+
+@keyframes latido{
+0%,100%{transform:scale(1);}
+50%{transform:scale(1.08);}
+}
+
+/* Carta */
+
+#carta1,
+#carta2{
+
+display:none;
+
+position:absolute;
+
+left:50%;
+
+top:50%;
+
+transform:translate(-50%,-50%);
+
+width:92%;
+
+max-width:420px;
+
+height:88%;
+
+background:white;
+
+border-radius:18px;
+
+padding:20px;
+
+overflow:auto;
+
+box-shadow:0 0 25px rgba(0,0,0,.25);
+
+animation:aparecer .8s;
+}
+
+@keyframes aparecer{
+
+from{
+
+opacity:0;
+
+transform:translate(-50%,-40%) scale(.8);
+
+}
+
+to{
+
+opacity:1;
+
+transform:translate(-50%,-50%) scale(1);
+
+}
+
+}
+
+.marco{
+
+display:flex;
+
+justify-content:space-between;
+
+align-items:center;
+
+margin-bottom:15px;
+
+}
+
+.marco img{
+
+width:75px;
+
+border-radius:12px;
+
+}
+
+#centro{
+
+text-align:center;
+
+margin-top:10px;
+
+}
+
+#corazonBtn{
+
+width:180px;
+
+cursor:pointer;
+
+animation:latido 1.2s infinite;
+
+transition:.3s;
+
+}
+
+#corazonBtn:hover{
+
+transform:scale(1.08);
+
+}
+
+#mensaje{
+
+font-size:22px;
+
+line-height:1.8;
+
+color:#444;
+
+text-align:center;
+
+white-space:pre-wrap;
+
+margin-top:20px;
+
+}
+
+#titulo{
+
+text-align:center;
+
+color:#d6336c;
+
+margin-bottom:15px;
+
+font-size:28px;
+
+}
+
+#final{
+
+display:none;
+
+margin-top:30px;
+
+text-align:center;
+
+}
+
+#final button{
+
+background:#ff4d6d;
+
+border:none;
+
+color:white;
+
+padding:14px 30px;
+
+font-size:20px;
+
+border-radius:40px;
+
+cursor:pointer;
+
+}
+
+#final button:hover{
+
+background:#ff1f4d;
+
+}
+</style>
+</head>
+
+<body>
+
+<div id="lluvia"></div>
+
+<div id="sobre">
+
+<div style="
+width:320px;
+height:200px;
+background:white;
+border:2px solid #ddd;
+border-radius:15px;
+display:flex;
+justify-content:center;
+align-items:center;
+font-size:70px;
+box-shadow:0 10px 20px rgba(0,0,0,.2);
+">
+💌
+</div>
+
+<div id="texto">
+
+💌 Toca el sobre 💌
+
+</div>
+
+</div>
+
+<div id="carta1">
+
+<div class="marco">
+
+<img src="globo.png">
+
+<img src="lluvia.png">
+
+</div>
+
+<h1 id="titulo">
+
+Para Ti 💗
+
+</h1>
+
+<div id="centro">
+
+<img src="corazon.png" id="corazonBtn">
+
+<p style="margin-top:20px;font-size:18px;">
+Presiona el corazón 💗
+</p>
+
+</div>
+
+<div class="marco" style="margin-top:30px;">
+
+<img src="snoopys.png">
+
+<img src="globo.png">
+
+</div>
+
+</div>
+
+<div id="carta2">
+
+<h1 id="titulo">
+
+Con mucho cariño 💗
+
+</h1>
+
+<div id="mensaje"></div>
+
+<div id="final">
+
+<button onclick="lluviaEspecial()">
+
+💗 Sí, acepto 💗
+
+</button>
+
+</div>
+
+</div>
+<script>
+
+const textoCarta=`Estos días han sido difíciles.
+Hemos vivido momentos de caos, felicidad y dulzura.
+Hemos soportado momentos en los que el mundo parecía caerse encima, pero seguimos unidos.
+Y hoy, con esta carta, te pido de todo corazón...
+¿Me harías el honor de ser tu enamorado? 💗`;
+
+const mensaje=document.getElementById("mensaje");
+
+const sobre=document.getElementById("sobre");
+
+const carta1=document.getElementById("carta1");
+
+const carta2=document.getElementById("carta2");
+
+const boton=document.getElementById("corazonBtn");
+
+const final=document.getElementById("final");
+
+sobre.onclick=()=>{
+
+sobre.style.transform="translate(-50%,-50%) scale(.8)";
+sobre.style.opacity="0";
+
+setTimeout(()=>{
+
+sobre.style.display="none";
+
+carta1.style.display="block";
+
+},800);
+
+};
+
+boton.onclick=()=>{
+
+carta1.style.display="none";
+
+carta2.style.display="block";
+
+escribir();
+
+};
+
+function escribir(){
+
+mensaje.innerHTML="";
+
+let i=0;
+
+let efecto=setInterval(()=>{
+
+mensaje.innerHTML+=textoCarta.charAt(i);
+
+i++;
+
+if(i>=textoCarta.length){
+
+clearInterval(efecto);
+
+final.style.display="block";
+
+}
+
+},40);
+
+}
+
+function crearCorazon(){
+
+const c=document.createElement("div");
+
+c.className="corazon";
+
+c.innerHTML="💗";
+
+c.style.left=Math.random()*100+"vw";
+
+c.style.fontSize=(18+Math.random()*22)+"px";
+
+c.style.animationDuration=(4+Math.random()*4)+"s";
+
+document.body.appendChild(c);
+
+setTimeout(()=>{
+
+c.remove();
+
+},8000);
+
+}
+
+setInterval(crearCorazon,300);
+
+function lluviaEspecial(){
+
+for(let i=0;i<120;i++){
+
+setTimeout(crearCorazon,i*40);
+
+}
+
+setTimeout(()=>{
+
+document.getElementById("final").innerHTML =
+"<h2 style='color:#d6336c'>💗 Gracias por hacerme tan feliz 💗</h2>";
+
+},4500);
+
+}
+</script>
+
+</body>
+</html>
